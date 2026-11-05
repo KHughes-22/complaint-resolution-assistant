@@ -1,0 +1,5 @@
+status,complaint_status_number
+UNDER_REVIEW,6
+IN_PROGRESS,4
+CLOSED,1
+OPEN,19

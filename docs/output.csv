@@ -1,0 +1,11 @@
+result
+account_id is not found in the neccesarry category list. 
+date_opened is not found in the neccesarry category list. 
+date_closed is not found in the neccesarry category list. 
+channel is not found in the neccesarry category list. 
+priority is not found in the neccesarry category list. 
+"not all categories account for {'resolved_date', 'created_date'}"
+"status counts {'Open': 24, 'Escalated': 30, 'Closed': 34, 'In Review': 32}"
+"category counts {'Card or Transaction Dispute': 25, 'Mortgage Servicing': 31, 'Service Quality': 21, 'Account Access': 9, 'Fees': 15, 'Digital Banking': 19}"
+Closed has the highest amount of values at 28.333333333333332
+Mortgage Servicing has the highest amount of categories at 25.833333333333336

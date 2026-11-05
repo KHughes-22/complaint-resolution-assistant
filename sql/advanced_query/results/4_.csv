@@ -1,0 +1,11 @@
+row_number,customer_id,number_of_complaints
+1,CUS007,4
+2,CUS003,4
+3,CUS001,4
+4,CUS006,3
+5,CUS002,3
+6,CUS005,3
+7,CUS009,3
+8,CUS008,2
+9,CUS010,2
+10,CUS004,2

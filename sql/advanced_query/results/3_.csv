@@ -1,0 +1,2 @@
+status_history_id,complaint_id,old_status,new_status,changed_by,comments,changed_at,row_number
+40ed4996-9302-4270-87d8-7289b9bc93ec,CMP001,null,OPEN,EMP001,Complaint created,2026-11-02 19:26:20.74305+00,1
