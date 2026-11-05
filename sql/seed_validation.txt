@@ -1,0 +1,149 @@
+[
+  [
+    {
+      "table_name": "account",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "audit_log",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "complaint",
+      "actual_rows": 30,
+      "expected_rows": 30
+    },
+    {
+      "table_name": "complaint_status_history",
+      "actual_rows": 30,
+      "expected_rows": 30
+    },
+    {
+      "table_name": "customer",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "customer_response",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "employee",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "fee",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "investigation",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "policy_document",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "policy_section",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "recommendation",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "review_decision",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "review_request",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "service_request",
+      "actual_rows": 10,
+      "expected_rows": 10
+    },
+    {
+      "table_name": "transactions",
+      "actual_rows": 10,
+      "expected_rows": 10
+    }
+  ],
+  [],
+  [
+    {
+      "complaint_id": "CMP023"
+    },
+    {
+      "complaint_id": "CMP029"
+    },
+    {
+      "complaint_id": "CMP030"
+    }
+  ],
+  [],
+  [
+    {
+      "review_request_id": "RR001",
+      "request_status": "PENDING",
+      "decision": "APPROVED"
+    },
+    {
+      "review_request_id": "RR003",
+      "request_status": "PENDING",
+      "decision": "REQUEST_CHANGES"
+    },
+    {
+      "review_request_id": "RR004",
+      "request_status": "PENDING",
+      "decision": "APPROVED"
+    },
+    {
+      "review_request_id": "RR006",
+      "request_status": "PENDING",
+      "decision": "REQUEST_CHANGES"
+    },
+    {
+      "review_request_id": "RR007",
+      "request_status": "PENDING",
+      "decision": "APPROVED"
+    },
+    {
+      "review_request_id": "RR009",
+      "request_status": "UNDER_REVIEW",
+      "decision": "ESCALATED"
+    },
+    {
+      "review_request_id": "RR010",
+      "request_status": "PENDING",
+      "decision": "APPROVED"
+    }
+  ],
+  [
+    {
+      "decisions_missing_explicit_actor": 10
+    }
+  ]
+]
+PASS rejected wrong account owner [23503]
+PASS rejected missing customer [23503]
+PASS rejected invalid status [23514]
+PASS rejected blank narrative [23514]
+PASS rejected invalid confidence [23514]
+PASS rejected wrong review complaint [23514]
+PASS rejected reassign recommendation [23514]
+PASS rejected reassign investigation [23514]
+PASS rejected delete referenced complaint [23503]
+PASS schema and all original seed statements executed; 9 negative checks passed.

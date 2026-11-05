@@ -1,0 +1,11 @@
+complaint_id,customer_id,account_id,channel,category,customer_narrative,priority,status,created_at,assigned_employee_id
+CMP030,CUS010,null,Web,Service Delay,No response to inquiry,Medium,OPEN,2025-02-24 13:15:00+00,EMP006
+CMP029,CUS009,null,Email,Fraud Claim,Potential identity theft concern,Critical,OPEN,2025-02-23 11:45:00+00,EMP007
+CMP028,CUS009,ACC009,Branch,Fraud Claim,Suspicious transaction detected,Critical,UNDER_REVIEW,2025-02-22 09:20:00+00,EMP007
+CMP027,CUS008,ACC008,Web,Customer Service,Agent disconnected call,Low,OPEN,2025-02-21 10:00:00+00,EMP006
+CMP026,CUS007,ACC007,Phone,Fee Dispute,Investment fee concern,Low,OPEN,2025-02-20 16:15:00+00,EMP007
+CMP025,CUS007,ACC007,Email,Online Banking,Unable to download statements,Medium,OPEN,2025-02-19 12:00:00+00,EMP002
+CMP024,CUS007,ACC007,Web,Transaction Error,Transfer not reflected,High,UNDER_REVIEW,2025-02-18 08:45:00+00,EMP001
+CMP023,CUS006,null,Phone,Customer Service,General complaint regarding service,Low,OPEN,2025-02-17 14:30:00+00,EMP006
+CMP022,CUS006,ACC006,Web,Card Issue,Card declined during purchase,High,OPEN,2025-02-16 09:00:00+00,EMP002
+CMP021,CUS005,ACC005,Branch,Service Delay,Delayed account update,Medium,IN_PROGRESS,2025-02-15 15:00:00+00,EMP001

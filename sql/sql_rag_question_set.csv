@@ -1,0 +1,21 @@
+id,question
+1,How many open complaints does customer C0001 have?
+    - I would SQL for this scenario.
+    ```sql
+    SELECT COUNT(c.complaint_id)
+    FROM complaint_analyst_view c
+    WHERE c.customer_id = 'CUS001'
+    AND c.status = 'OPEN'
+    ```
+2,What is the escalation rule for a disputed card transaction?
+3,Show customer history and explain the fee policy.
+    - This would be a rag.
+    - we would have to pul the information from customer history using sql.
+    - Then we would have to pull the embedding from the fee policy.
+    - We would then generate an explanation grounded in the policy based
+    -- off of the customer history.
+4,What is average closure time by category?
+    - It would be an SQL query.
+5,Should this high-risk case be approved automatically?
+    - No. High risk cases may be instantly reccomended for escaltion.
+    
