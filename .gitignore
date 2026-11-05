@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+course-materials/
+
+# Local credentials
+.venv/
+venv/
+.env
+env/
+.env.*
+!.env.example
+
+# Dependencies and generated files
+node_modules/
+data/generated/*
+!data/generated/.gitkeep
+*.db
+traces/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
