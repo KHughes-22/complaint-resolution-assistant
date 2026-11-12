@@ -8,7 +8,7 @@ data = [
 neccesarry_categories = {'complaint_id', 'customer_id', 'category', 'status', 'created_date', 'resolved_date'}
 
 try:
-    with open("complaints.csv", "r", newline='', encoding='utf-8') as file:
+    with open("course-materials/data/fixtures/complaints.csv", "r", newline='', encoding='utf-8') as file:
         columns = file.readline().rstrip("\r\n").split(",")
         for element in columns:
             if element not in neccesarry_categories:

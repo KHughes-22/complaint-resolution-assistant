@@ -3,7 +3,7 @@ from app.database.client import get_status_count
 from app.database.customer import get_customer
 from app.database.account import get_account
 from app.database.complaint import *
-from app.schema.complaint import NewComplaint
+from schema.complaint import NewComplaint
 
 def get_user_input():
     return input(
@@ -131,6 +131,8 @@ def exception_handling(url: str, resource: str):
             detail=f"{resource} not found"
         )
     return None
+
+
 
 if __name__ == '__main__':
     user_input = get_user_input()

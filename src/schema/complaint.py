@@ -10,4 +10,4 @@ class NewComplaint(BaseModel):
     priority:               str
     status:                 str
     created_at:             None = None
-    assigned_employee_id:   str | None = None
+    assigned_employee_id:   str | None = None 
