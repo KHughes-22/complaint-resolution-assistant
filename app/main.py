@@ -3,7 +3,7 @@ from postgrest.exceptions import APIError
 from fastapi import FastAPI, HTTPException
 from src.schema.complaint import NewComplaint
 from src.services.complaint_service import ComplaintService
-from src.data.session_manager import DatabaseManager
+from data.database_manager import DatabaseManager
 from httpx import RequestError 
 from app.models.client import supabase
 from src.domain.errors import *

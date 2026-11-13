@@ -1,6 +1,6 @@
 import os
 from contextlib import contextmanager
-from collections.abc import Iterator
+from collections.abc import Iterator, Generator
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
@@ -19,6 +19,6 @@ class DatabaseManager:
         self.session_factory = sessionmaker(bind=self.engine)
 
     @contextmanager
-    def transaction(self) -> Iterator[Session]:
+    def transaction(self) -> Generator[Session, None, None]:
         with self.session_factory.begin() as session:
             yield session

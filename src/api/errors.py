@@ -30,8 +30,6 @@ def error_response(request: Request,http_status: int,code: str,message: str,retr
 
 
 def install_error_handlers(app: FastAPI):
-    @app.exception_handler(OperationalError)
-    @app.exception_handler(SQLAlchemyOperationalError)
     # inside install_error_handlers(app), above the 503 handler: 
     @app.exception_handler(DomainError) 
     async def domain_error(request: Request, exc: DomainError): 
@@ -41,7 +39,9 @@ def install_error_handlers(app: FastAPI):
     @app.exception_handler(ApiError) 
     async def api_error(request: Request, exc: ApiError): 
         return error_response(request, exc.http_status, exc.code, exc.message) 
-    
+
+    @app.exception_handler(OperationalError)
+    @app.exception_handler(SQLAlchemyOperationalError)
     async def database_unavailable(request: Request, exc):
         return error_response(
             request=request,

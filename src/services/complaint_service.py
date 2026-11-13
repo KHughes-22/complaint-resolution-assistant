@@ -48,11 +48,11 @@ def make_repositories(conn):
 
   
 
-def audit_event_id_for(history_id): 
+def audit_event_id_for(history_id: int) -> str: 
     """Week 3 has no audit table: every write adds one history row, that row is the 
     write's audit record, and audit_event_id names it (H00281 -> AUD-000281). 
     Sprint 3's audit log replaces this.""" 
-    return f"AUD-{int(history_id[1:]):06d}" 
+    return f"AUD-{history_id:06d}" 
 
 
 class ComplaintService:
@@ -184,15 +184,8 @@ class ComplaintService:
 
         return result
 
-    def close(
-        self,
-        complaint_id,
-        compensation_cad=Decimal("0"),
-        role="Supervisor",
-        actor_id=None,
-        *,
-        reason: str = "",
-    ):
+    def close(self,complaint_id,compensation_usd=Decimal("0"),role="Supervisor",actor_id=None,
+        reason: str = "",):
         role = Role(_v(role))
 
         if role != Role.SUPERVISOR:
@@ -215,7 +208,7 @@ class ComplaintService:
                     f"Complaint in {current.value} cannot be closed."
                 )
 
-            if needs_approval(compensation_cad):
+            if needs_approval(compensation_usd):
                 raise ApprovalRequired(
                     "The compensation amount requires approval."
                 )
@@ -241,7 +234,6 @@ class ComplaintService:
                     old_status=current.value,
                     new_status=ComplaintStatus.CLOSED.value,
                     changed_by=actor_id or role.value,
-                    customer_narrative=customer_narrative,
                     comments=reason,
                     status_timestamp=changed_at,
                 )
