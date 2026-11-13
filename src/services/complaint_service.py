@@ -46,20 +46,17 @@ def make_repositories(conn):
     )
 
 
-def audit_event_id_for(history_id):
-    """Name the history row used as the write's audit record."""
-    # Supports integer database IDs and exercise IDs such as H00281.
-    number = int(str(history_id).removeprefix("H"))
-    return f"AUD-{number:06d}"
+  
+
+def audit_event_id_for(history_id): 
+    """Week 3 has no audit table: every write adds one history row, that row is the 
+    write's audit record, and audit_event_id names it (H00281 -> AUD-000281). 
+    Sprint 3's audit log replaces this.""" 
+    return f"AUD-{int(history_id[1:]):06d}" 
 
 
 class ComplaintService:
-    def __init__(
-        self,
-        db,
-        repositories=make_repositories,
-        today=date.today,
-    ):
+    def __init__(self,db,repositories=make_repositories,today=date.today,):
         self.db = db
         self.repositories = repositories
         self.today = today
@@ -86,6 +83,7 @@ class ComplaintService:
                 raise NotFound(f"Customer {customer_id} not found.")
 
             accounts = repos.accounts.get_by_customer_id(customer_id)
+
 
         return {
             "customer_id": customer_id,
@@ -117,14 +115,7 @@ class ComplaintService:
             "linked_service_requests": requests,
         }
 
-    def change_status(
-        self,
-        complaint_id,
-        target_status,
-        reason,
-        role,
-        actor_id=None,
-    ):
+    def change_status(self,complaint_id,target_status,reason,role,actor_id=None,):
         target = ComplaintStatus(_v(target_status))
         role = Role(_v(role))
 

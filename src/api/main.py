@@ -13,21 +13,11 @@ create_app() takes optional db and service objects so tests can pass their own.
 """ 
 
 from fastapi import FastAPI 
-
-  
-
 from src.api.errors import install_error_handlers 
-
 from src.api.routers import health 
-
 from src.config import get_settings 
-
 from src.data.database_manager import DatabaseManager 
 from src.services.complaint_service import ComplaintService 
-
-  
-
-  
 
 def create_app(db=None, service=None): 
     settings = get_settings() 
