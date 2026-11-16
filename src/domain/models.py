@@ -3,11 +3,14 @@ from decimal import Decimal
 
 
 class ComplaintStatus(str, Enum): 
-    OPEN = "Open" 
-    IN_REVIEW = "In Review" 
-    PENDING_APPROVAL = "Pending Approval" 
-    ESCALATED = "Escalated" 
-    CLOSED = 'Closed'
+    OPEN = "OPEN" 
+    UNDER_REVIEW = "UNDER_REVIEW" 
+    IN_PROGRESS = "IN_PROGRESS"
+    ESCALATED = "ESCALATED" 
+    RESOVOLED = "RESOLVED"
+    PENDING_APPROVAL = "PENDING_APPROVAL"
+    CHANGES_REQUESTED = "CHANGES_REQUESTED"
+    CLOSED = 'CLOSED'
 
 class Category(str, Enum):
     FEE_DISPUTE = "Fee Dispute"
@@ -37,18 +40,19 @@ class Role(str, Enum):
 
 
 ALLOWED_TRANSITIONS = {
-    (ComplaintStatus.OPEN, ComplaintStatus.IN_REVIEW): {Role.ANALYST},
-    (ComplaintStatus.IN_REVIEW, ComplaintStatus.PENDING_APPROVAL): {Role.ANALYST},
-    (ComplaintStatus.PENDING_APPROVAL, ComplaintStatus.ESCALATED): {Role.MANAGER},
-    (ComplaintStatus.ESCALATED, ComplaintStatus.CLOSED): {Role.MANAGER},
-    (ComplaintStatus.ESCALATED, ComplaintStatus.IN_REVIEW): {Role.MANAGER}
+    (ComplaintStatus.OPEN, ComplaintStatus.IN_PROGRESS): {Role.ANALYST},
+    (ComplaintStatus.IN_PROGRESS, ComplaintStatus.UNDER_REVIEW): {Role.ANALYST},
+    (ComplaintStatus.IN_PROGRESS, ComplaintStatus.UNDER_REVIEW): {Role.SUPERVISOR},
+    (ComplaintStatus.ESCALATED, ComplaintStatus.UNDER_REVIEW): {Role.MANAGER},
+    (ComplaintStatus.OPEN, ComplaintStatus.IN_PROGRESS): {Role.SUPERVISOR},
+    (ComplaintStatus.OPEN, ComplaintStatus.IN_PROGRESS): {Role.SUPERVISOR},
+    (ComplaintStatus.OPEN, ComplaintStatus.UNDER_REVIEW): {Role.SUPERVISOR},
+    (ComplaintStatus.UNDER_REVIEW, ComplaintStatus.ESCALATED): {Role.SUPERVISOR},
+    (ComplaintStatus.CLOSED, ComplaintStatus.OPEN): {Role.SUPERVISOR}
 }
 
 CLOSABLE = {
-    ComplaintStatus.OPEN,
-    ComplaintStatus.ESCALATED,
-    ComplaintStatus.IN_REVIEW,
-    ComplaintStatus.PENDING_APPROVAL
+    ComplaintStatus.UNDER_REVIEW,
 }
 
 APPROVAL_THRESHOLD_CAD = Decimal("1000")

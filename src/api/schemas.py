@@ -12,10 +12,10 @@ from src.domain.models import Category, Channel, ComplaintStatus, Priority
 
   
 
-CUSTOMER_ID = r"^C[0-9]{4}$" 
+CUSTOMER_ID = r"^CUS[0-9]{3}$" 
 ACCOUNT_ID = r"^A[0-9]{5}$" 
-COMPLAINT_ID = r"^CP[0-9]{5}$" 
-EVIDENCE_REF = (r"^(CP[0-9]{5}|C[0-9]{4}|A[0-9]{5}|(KB-[0-9]{3}|BUL-[0-9]{4}-[0-9]{2})#c[0-9]{3}" 
+COMPLAINT_ID = r"^CMP[0-9]{3}$" 
+EVIDENCE_REF = (r"^(CP[0-9]{6}|C[0-9]{4}|A[0-9]{5}|(KB-[0-9]{3}|BUL-[0-9]{4}-[0-9]{2})#c[0-9]{3}" 
                 r"|NOTE-[0-9]{6}|APR-[0-9]{6})$") 
 
   
@@ -65,9 +65,11 @@ class Complaint(Strict):
 #this class could also be review_decision. cannot find contract with rules for these
 class StatusUpdateResult(Strict):
     complaint_id: str
-    previous_status: str | None
-    status: str
-    changed_by: str
+    previous_status: ComplaintStatus
+    status: ComplaintStatus
+    changed_by: str | None
+    changed_at: datetime
+    audit_event_id: str
 
 
 class Resolution(Strict):
@@ -81,7 +83,6 @@ class CloseComplaintResult(Strict):
     complaint_id: str
     previous_status: ComplaintStatus
     status: ComplaintStatus
-    date_closed: date
     closed_by: str | None
-    approval_id: str
+    approval_id: str | None = None
     audit_event_id: str

@@ -1,4 +1,4 @@
-from app.database.client import supabase
+from app.models.client import supabase
 from pydantic import BaseModel
 
 class NewComplaint(BaseModel):

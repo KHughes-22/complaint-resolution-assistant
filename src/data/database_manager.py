@@ -1,6 +1,6 @@
 import os
 from contextlib import contextmanager
-from collections.abc import Iterator, Generator
+from collections.abc import Generator
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine

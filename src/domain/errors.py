@@ -26,4 +26,4 @@ class InvalidTransition(DomainError):
 
 
 class ApprovalRequired(DomainError):
-    code, http_status = "APPROVAL_REQUIRED", 409
+    code, http_status = "APPROVAL_REQUIRED", 410

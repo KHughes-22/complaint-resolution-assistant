@@ -40,18 +40,16 @@ class ComplaintRepository(ComplaintRepositoryInterface):
             result.append(dict(row))
         return result
 
-    def update_status(self,complaint_id: str,status: str,date_closed: date | None = None,) -> int:
+    def update_status(self,complaint_id: str,status: str) -> int:
         response = self.session.execute(
             text("""
                 UPDATE complaint
-                SET status = :status,
-                    date_closed = :date_closed
+                SET status = :status
                 WHERE complaint_id = :complaint_id
             """),
             {
                 "complaint_id": complaint_id,
                 "status": status,
-                "date_closed": date_closed,
             },
         )
 

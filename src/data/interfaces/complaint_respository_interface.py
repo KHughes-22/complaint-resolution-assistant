@@ -13,5 +13,5 @@ class ComplaintRepositoryInterface(ABC):
     def list_all(self) -> List[Complaint]:
         pass
     @abstractmethod
-    def update_status(self, compalint_id: str, status: str, date_closed=None) -> int:
+    def update_status(self, compalint_id: str, status: str) -> int:
         pass

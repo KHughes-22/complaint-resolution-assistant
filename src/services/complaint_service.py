@@ -6,6 +6,7 @@ from src.data.repositories.account_repository import AccountRepository
 from src.data.repositories.complaint_repository import ComplaintRepository
 from src.data.repositories.customer_repository import CustomerRepository
 from src.data.repositories.history_repository import HistoryRepository
+from src.api.schemas import CloseComplaintRequest
 from src.data.repositories.service_request_repository import (
     ServiceRequestRepository,
 )
@@ -131,15 +132,9 @@ class ComplaintService:
             problem = transition_problem(current, target, role)
 
             if problem == "INVALID_TRANSITION":
-                hint = (
-                    "; use close_complaint"
-                    if target is ComplaintStatus.CLOSED
-                    else ""
-                )
-
                 raise InvalidTransition(
                     f"{current.value} -> {target.value} is not allowed "
-                    f"through update_complaint_status{hint}."
+                    f"through update_complaint_status."
                 )
 
             if problem == "FORBIDDEN_ROLE":
@@ -153,7 +148,6 @@ class ComplaintService:
             rows_updated = repos.complaints.update_status(
                 complaint_id,
                 target.value,
-                date_closed=None,
             )
 
             if rows_updated != 1:
@@ -184,7 +178,7 @@ class ComplaintService:
 
         return result
 
-    def close(self,complaint_id,compensation_usd=Decimal("0"),role="Supervisor",actor_id=None,
+    def close(self,complaint_id,close_complaint: CloseComplaintRequest, compensation_usd=Decimal("0"),role="Supervisor",actor_id=None,
         reason: str = "",):
         role = Role(_v(role))
 
@@ -219,7 +213,6 @@ class ComplaintService:
             rows_updated = repos.complaints.update_status(
                 complaint_id,
                 ComplaintStatus.CLOSED.value,
-                date_closed=today,
             )
 
             if rows_updated != 1:
@@ -243,7 +236,6 @@ class ComplaintService:
                 "complaint_id": complaint_id,
                 "previous_status": current.value,
                 "status": ComplaintStatus.CLOSED.value,
-                "date_closed": today,
                 "closed_by": actor_id,
                 "approval_id": None,
                 "audit_event_id": audit_event_id_for(history_id),
