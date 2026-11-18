@@ -20,7 +20,7 @@ class HistoryRepository(HistoryRepositoryInterface):
             {"complaint_id": complaint_id},
         )
         dict_response = []
-        for row in response:
+        for row in response.mappings().all():
             dict_response.append(dict(row))
 
         return dict_response

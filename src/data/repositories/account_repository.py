@@ -59,7 +59,7 @@ class AccountRepository(AccountRepositoryInterface):
 
         return dict(result.mappings().one())
 
-    def get_by_customer_id(self, customer_id: str) -> list | None:
+    def get_by_customer_id(self, customer_id: str) -> list[dict]:
         response = self.session.execute(
             text("""
                 SELECT *

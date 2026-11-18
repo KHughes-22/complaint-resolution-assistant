@@ -72,8 +72,12 @@ class ComplaintService:
         if customer is None:
             raise NotFound(f"Customer {customer_id} not found.")
 
-        return customer
-
+        return {
+            "customer_id": customer["customer_id"],
+            "first_name": customer["first_name"],
+            "last_name": customer["last_name"],
+            "segment": customer["segment"],
+        }
     def get_accounts(self, customer_id):
         with self.db.transaction() as conn:
             repos = self.repositories(conn)
@@ -83,6 +87,7 @@ class ComplaintService:
             if customer is None:
                 raise NotFound(f"Customer {customer_id} not found.")
 
+            
             accounts = repos.accounts.get_by_customer_id(customer_id)
 
 

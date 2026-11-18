@@ -53,6 +53,7 @@ ALLOWED_TRANSITIONS = {
 
 CLOSABLE = {
     ComplaintStatus.UNDER_REVIEW,
+    ComplaintStatus.OPEN,
 }
 
 APPROVAL_THRESHOLD_CAD = Decimal("1000")
