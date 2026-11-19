@@ -1,0 +1,45 @@
+{
+  "accepted_records": [
+    {
+      "source_id": "POL-001",
+      "filename": "POL-001_Complaint_Handling_Procedure.docx",
+      "checksum": "a9237899103a280fc8207e575ea5769faccbbcba23b1a7521dd0685771ae8561",
+      "section_count": 6
+    },
+    {
+      "source_id": "POL-002",
+      "filename": "POL-002_Escalation_Matrix.docx",
+      "checksum": "c45fbbba204a897cb6145235ffa032481528d2439950f404cf1419c98cb417c8",
+      "section_count": 5
+    },
+    {
+      "source_id": "POL-003",
+      "filename": "POL-003_Fee_Complaint_Guidance.docx",
+      "checksum": "41096cc05585fa3b64da1ca78e94e8c3cb6309bd53d45ed8c00aa3680be37a9b",
+      "section_count": 5
+    },
+    {
+      "source_id": "POL-004",
+      "filename": "POL-004_Digital_Access_Guide.docx",
+      "checksum": "59bff9fd1ca14913811fa004519ae2c75a1b62d5d27b8d9cee33858624f180ca",
+      "section_count": 5
+    },
+    {
+      "source_id": "POL-005",
+      "filename": "POL-005_Service_Level_Guidance.docx",
+      "checksum": "488f60c36a64463001c9029bd0d9777381dc31167746d87614d476ef49a92070",
+      "section_count": 5
+    }
+  ],
+  "rejected_records": [],
+  "warnings": [],
+  "counts": {
+    "accepted": 5,
+    "rejected": 0,
+    "warnings": 0,
+    "sections": 26
+  },
+  "started_at": "2026-11-19T15:59:10.452343+00:00",
+  "finished_at": "2026-11-19T15:59:10.593691+00:00",
+  "duration_seconds": 0.141348
+}
