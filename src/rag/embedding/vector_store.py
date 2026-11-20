@@ -61,3 +61,26 @@ class VectorStore:
             batch_number += 1
 
         return uploaded_count
+
+    def search(self,query_embedding: list[float],top_k: int,model_name: str,
+               authorized_access_labels: list[str],document_type: str | None = None,
+               version: str | None = None,access_label: str | None = None,) -> list[dict]:
+        response = (
+            self.client.rpc(
+                "match_rag_chunks",
+                {
+                    "query_embedding": query_embedding,
+                    "match_count": top_k,
+                    "model_name": model_name,
+                    "authorized_access_labels": (
+                        authorized_access_labels
+                    ),
+                    "filter_document_type": document_type,
+                    "filter_version": version,
+                    "filter_access_label": access_label,
+                },
+            )
+            .execute()
+        )
+
+        return response.data or []

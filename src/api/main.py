@@ -20,6 +20,7 @@ from src.api.routers import complaints
 from src.config import get_settings 
 from src.data.database_manager import DatabaseManager 
 from src.services.complaint_service import ComplaintService 
+from src.api.routers import policy
 
 def create_app(db=None, service=None): 
     settings = get_settings() 
@@ -30,6 +31,7 @@ def create_app(db=None, service=None):
     app.include_router(health.router) 
     app.include_router(customers.router)
     app.include_router(complaints.router)
+    app.include_router(policy.router)
     return app 
 
   

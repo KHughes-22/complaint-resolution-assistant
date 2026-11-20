@@ -9,7 +9,7 @@ from google import genai
 from google.genai import errors, types
 
 from supabase import create_client
-from vector_store import VectorStore
+from src.rag.embedding.vector_store import VectorStore
 
 class EmbeddingService:
     def __init__(self, config_path):
@@ -177,6 +177,30 @@ class EmbeddingService:
 
         return records
 
+    def embed_query(self, query: str) -> list[float]:
+        response = self.client.models.embed_content(
+            model=self.config["model"],
+            contents=query,
+            config=types.EmbedContentConfig(
+                output_dimensionality=(
+                    self.config["output_dimensionality"]
+                ),
+                task_type="RETRIEVAL_QUERY",
+            ),
+        )
+
+        if (
+            response.embeddings is None
+            or len(response.embeddings) != 1
+        ):
+            raise ValueError(
+                "Expected one embedding for the query"
+            )
+
+        return self._normalize_embedding(
+            response.embeddings[0].values
+        )
+
     def close(self):
         self.client.close()
 
@@ -191,6 +215,8 @@ def load_chunks(chunks_path) -> list[dict]:
             chunks.append(chunk)
 
     return chunks
+
+
 
 
 def main():
