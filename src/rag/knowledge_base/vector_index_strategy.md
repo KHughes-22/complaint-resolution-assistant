@@ -43,7 +43,6 @@ Fields:
 - Exclude documents with missing or unknown access labels.
 
 ## Citation Requirements
-
 - each chunk returned to the user should contain the policy document that
 it was retrieved from
 - each chunk returned to the user should contain the section name it is

@@ -19,6 +19,7 @@ REQUIRED_FIELDS = {
     "document_type",
     "access_label",
     "filename",
+    "status",
 }
 
 

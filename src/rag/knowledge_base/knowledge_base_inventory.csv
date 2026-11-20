@@ -1,6 +1,14 @@
-source_id,title,version,effective_date,document_type,access_label,filename, checksum,checksum
-POL-001,Complaint Handling Procedure,2,1/1/2026,Procedure,Internal,POL-001_Complaint_Handling_Procedure.docx,SHA256,a9237899103a280fc8207e575ea5769faccbbcba23b1a7521dd0685771ae8561
-POL-002,Complaint Escalation Matrix,1.4,2/15/2026,Matrix,Restricted,POL-002_Escalation_Matrix.docx,SHA256,c45fbbba204a897cb6145235ffa032481528d2439950f404cf1419c98cb417c8
-POL-003,Fee Complaint Guidance,1.2,3/1/2026,Guidance,Internal,POL-003_Fee_Complaint_Guidance.docx,SHA256,41096cc05585fa3b64da1ca78e94e8c3cb6309bd53d45ed8c00aa3680be37a9b
-POL-004,Digital Banking Access Complaint Guide,1.1,3/20/2026,Guide,Restricted,POL-004_Digital_Access_Guide.docx,SHA256,59bff9fd1ca14913811fa004519ae2c75a1b62d5d27b8d9cee33858624f180ca
-POL-005,Complaint Service-Level Guidance,1,4/1/2026,Guidance,Internal,POL-005_Service_Level_Guidance.docx,SHA256,488f60c36a64463001c9029bd0d9777381dc31167746d87614d476ef49a92070
+source_id,title,version,effective_date,document_type,access_label,filename,status,checksum
+KB-001,Enterprise Complaint Management Policy,3,1/1/2026,Policy,Internal,KB-001_Enterprise_Complaint_Management_Policy.docx,Approved,4b994272cc738bf01d991c92f651395b724cda76c470fb7074dd83d8e51073e8
+KB-002,"Escalation, Approval and Decision Authority Standard",2.1,2/15/2026,Policy,Restricted,KB-002_Escalation_Approval_and_Decision_Authority_Standard.docx,Approved,22b2c9f5375a3b324863d68133697f70a243e6cb68f69139a0ecc19ed1abac2d
+KB-003,"Fee, Charge and Interest Complaint Playbook",2,3/1/2026,Playbook,Internal,KB-003_Fee_Charge_and_Interest_Complaint_Playbook.docx,Approved,23d812c8786dfb08e52ea7eb86c18a3f431af3b41c44f150f89f6f8feb5eb631
+KB-004,Digital Banking and Account Access Operations Guide,2,3/20/2026,Guide,Internal,KB-004_Digital_Banking_and_Account_Access_Operations_Guide.docx,Approved,53f888cad06830dc379e7ef2617f645f637c8567b8498a3fac8c315f3bc0bdd8
+KB-005,"Customer Service, Communication and Accessibility Standard",2,4/1/2026,Policy,Internal,KB-005_Customer_Service_Communication_and_Accessibility_Standard.docx,Approved,bf7128756a5941543fe41233515bd077b718a96c95ac153332e7a46555231971
+KB-006,Mortgage Servicing Complaint Investigation Playbook,2,4/15/2026,Playbook,Internal,KB-006_Mortgage_Servicing_Complaint_Investigation_Playbook.docx,Approved,703dbeec803b6e1200ab893e30e73edfca7a2d0394168daad570435f6e63c4cb
+KB-007,Complaint Investigation and Resolution Analyst Playbook,2,5/1/2026,Playbook,Internal,KB-007_Complaint_Investigation_and_Resolution_Analyst_Playbook.docx,Approved,76003a97351767730cfc3a62e7b8809f7ee78ec1962b1e0afbd2496de5753439
+KB-008,"AI Governance, Information Security and Audit Standard",2,5/15/2026,Policy,Restricted,KB-008_AI_Governance_Information_Security_and_Audit_Standard.docx,Approved,4cb03d9b80368437993c8898d1ccff26b1b5310be72af91f3042ad6aba43394a
+KB-009,Complaint Operations Knowledge Articles and FAQ,1,6/1/2026,FAQ,Internal,KB-009_Complaint_Operations_Knowledge_Articles_and_FAQ.docx,Approved,02142b856359189a558bbde163c2b6327f41101e0df6048e3f454621066e8d74
+KB-010,Historical Complaint Casebook,1,6/15/2026,Casebook,Internal,KB-010_Historical_Complaint_Casebook.docx,Approved,a38f98c1737ef82afc5a7f9c6e307c13afcb8f9ea8c49b76bd7836c6291067a3
+BUL-2026-01,Operational Bulletin: Approval Threshold Clarification,1,2/20/2026,Bulletin,Internal,BUL-2026-01_Approval_Threshold_Clarification.docx,Approved,52b4ae7e541bbad9a2bfa18afcfa7fbf58311ec3a768543a1e516bf1e7769c91
+BUL-2026-02,Operational Bulletin: RAG Source and Citation Controls,1,5/20/2026,Bulletin,Restricted,BUL-2026-02_RAG_Source_and_Citation_Controls.docx,Approved,689f2f7fe45c01feb0f05fcb53c997c8fa795c03a690c89a5628fbe9c024a5e1
+KB-001-OLD,Superseded Complaint Handling Policy,1.4,1/1/2024,Policy,Internal,KB-001-OLD_Superseded_Complaint_Handling_Policy.docx,Superseded,3ae4ddeec58d7f60f3f8b40880302c6e195fc30452e7c75a9c0e66a6b8bf854e

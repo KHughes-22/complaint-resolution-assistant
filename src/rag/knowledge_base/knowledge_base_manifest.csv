@@ -1,6 +1,14 @@
-source_id,title,version,effective_date,document_type,access_label,filename
-POL-001,Complaint Handling Procedure,2,1/1/2026,Procedure,Internal,POL-001_Complaint_Handling_Procedure.docx
-POL-002,Complaint Escalation Matrix,1.4,2/15/2026,Matrix,Restricted,POL-002_Escalation_Matrix.docx
-POL-003,Fee Complaint Guidance,1.2,3/1/2026,Guidance,Internal,POL-003_Fee_Complaint_Guidance.docx
-POL-004,Digital Banking Access Complaint Guide,1.1,3/20/2026,Guide,Restricted,POL-004_Digital_Access_Guide.docx
-POL-005,Complaint Service-Level Guidance,1,4/1/2026,Guidance,Internal,POL-005_Service_Level_Guidance.docx
+source_id,title,version,effective_date,document_type,access_label,filename,status
+KB-001,Enterprise Complaint Management Policy,3,1/1/2026,Policy,Internal,KB-001_Enterprise_Complaint_Management_Policy.docx,Approved
+KB-002,"Escalation, Approval and Decision Authority Standard",2.1,2/15/2026,Policy,Restricted,KB-002_Escalation_Approval_and_Decision_Authority_Standard.docx,Approved
+KB-003,"Fee, Charge and Interest Complaint Playbook",2,3/1/2026,Playbook,Internal,KB-003_Fee_Charge_and_Interest_Complaint_Playbook.docx,Approved
+KB-004,Digital Banking and Account Access Operations Guide,2,3/20/2026,Guide,Internal,KB-004_Digital_Banking_and_Account_Access_Operations_Guide.docx,Approved
+KB-005,"Customer Service, Communication and Accessibility Standard",2,4/1/2026,Policy,Internal,KB-005_Customer_Service_Communication_and_Accessibility_Standard.docx,Approved
+KB-006,Mortgage Servicing Complaint Investigation Playbook,2,4/15/2026,Playbook,Internal,KB-006_Mortgage_Servicing_Complaint_Investigation_Playbook.docx,Approved
+KB-007,Complaint Investigation and Resolution Analyst Playbook,2,5/1/2026,Playbook,Internal,KB-007_Complaint_Investigation_and_Resolution_Analyst_Playbook.docx,Approved
+KB-008,"AI Governance, Information Security and Audit Standard",2,5/15/2026,Policy,Restricted,KB-008_AI_Governance_Information_Security_and_Audit_Standard.docx,Approved
+KB-009,Complaint Operations Knowledge Articles and FAQ,1,6/1/2026,FAQ,Internal,KB-009_Complaint_Operations_Knowledge_Articles_and_FAQ.docx,Approved
+KB-010,Historical Complaint Casebook,1,6/15/2026,Casebook,Internal,KB-010_Historical_Complaint_Casebook.docx,Approved
+BUL-2026-01,Operational Bulletin: Approval Threshold Clarification,1,2/20/2026,Bulletin,Internal,BUL-2026-01_Approval_Threshold_Clarification.docx,Approved
+BUL-2026-02,Operational Bulletin: RAG Source and Citation Controls,1,5/20/2026,Bulletin,Restricted,BUL-2026-02_RAG_Source_and_Citation_Controls.docx,Approved
+KB-001-OLD,Superseded Complaint Handling Policy,1.4,1/1/2024,Policy,Internal,KB-001-OLD_Superseded_Complaint_Handling_Policy.docx,Superseded
