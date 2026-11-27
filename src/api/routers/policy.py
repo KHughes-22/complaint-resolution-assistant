@@ -15,6 +15,15 @@ from src.rag.answer.answer_service import (
 from src.rag.retrieval.retrieval_service import (
     RetrievalUnavailableError,
 )
+from pydantic import ValidationError
+
+from src.agent import tools
+from src.agent.schema import (
+    PolicyEvidence,
+    PolicySearchRequest,
+)
+from src.api.policy_deps import get_retrieval_service
+from src.rag.retrieval.retrieval_service import RetrievalService
 
 
 router = APIRouter(
@@ -75,4 +84,40 @@ def query_policy(
             422,
             "VALIDATION_ERROR",
             "The policy query could not be processed.",
+        ) from exc
+
+@router.post(
+    "/search",
+    response_model=list[PolicyEvidence],
+    operation_id="search_policy",
+)
+def search_policy(
+    request: PolicySearchRequest,
+    authorized_access_labels: list[str] = Depends(
+        get_policy_access_labels
+    ),
+    retrieval_service: RetrievalService = Depends(
+        get_retrieval_service
+    ),
+):
+    try:
+        return tools.search_policy(
+            retrieval_service=retrieval_service,
+            query=request.query,
+            top_k=request.top_k,
+            authorized_access_labels=authorized_access_labels,
+        )
+
+    except RetrievalUnavailableError as exc:
+        raise ApiError(
+            503,
+            "SERVICE_UNAVAILABLE",
+            "Policy retrieval service unavailable.",
+        ) from exc
+
+    except (ValidationError, ValueError) as exc:
+        raise ApiError(
+            502,
+            "INVALID_EVIDENCE",
+            "Retrieved policy evidence failed validation.",
         ) from exc

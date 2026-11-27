@@ -4,8 +4,6 @@ from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
-from google import genai
-from google.genai import errors, types
 from supabase import create_client
 
 from src.rag.answer.citations import (
@@ -20,6 +18,7 @@ from src.rag.retrieval.retrieval_service import (
 )
 from src.rag.answer.answer_errors import *
 from src.rag.answer.answer_models import CitationResponse,AnswerResponse
+from src.domain.models import ROLE_ACCESS_LABELS, Role
 
 
 
@@ -40,6 +39,11 @@ class AnswerService:
         ) as file:
             self.config = json.load(file)
 
+        if self.config["provider"] != "ollama":
+            raise ValueError(
+                "The answer provider must be ollama"
+            )
+        
         self.prompt = Path(prompt_path).read_text(
             encoding="utf-8"
         )
@@ -152,34 +156,86 @@ class AnswerService:
             "allowed_citations": allowed_citations,
         }
 
+        url = (
+            self.config["base_url"].rstrip("/")
+            + "/api/chat"
+        )
+
         try:
-            generated = self.client.models.generate_content(
-                model=self.config["model"],
-                contents=json.dumps(
-                    payload,
-                    ensure_ascii=False,
-                ),
-                config=types.GenerateContentConfig(
-                    system_instruction=self.prompt,
-                    response_mime_type="application/json",
-                    response_json_schema=AnswerResponse.model_json_schema(),
-                ),
+            generated = self.client.post(
+                url,
+                json={
+                    "model": self.config["model"],
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": self.prompt,
+                        },
+                        {
+                            "role": "user",
+                            "content": json.dumps(
+                                payload,
+                                ensure_ascii=False,
+                            ),
+                        },
+                    ],
+                    "format": AnswerResponse.model_json_schema(),
+                    "stream": False,
+                    "think": False,
+                    "options": {
+                        "temperature": 0,
+                    },
+                },
+                timeout=self.config["timeout_seconds"],
             )
-        except (errors.APIError, httpx.HTTPError) as exc:
-            print(f"Gemini error type: {type(exc).__name__}")
-            print(f"Gemini error details: {exc}")
+
+            generated.raise_for_status()
+
+        except httpx.HTTPError as exc:
             raise AnswerUnavailableError(
-                "Answer service unavailable"
+                "Local answer service unavailable"
             ) from exc
 
-        if not generated.text:
+        try:
+            response_body = generated.json()
+        except ValueError as exc:
             raise InvalidAnswerError(
-                "The model returned no answer"
+                "Ollama returned an invalid JSON response"
+            ) from exc
+
+        if not isinstance(response_body, dict):
+            raise InvalidAnswerError(
+                "Ollama returned an invalid response object"
+            )
+
+        if (
+            response_body.get("done") is not True
+            or response_body.get("done_reason") != "stop"
+        ):
+            raise InvalidAnswerError(
+                "Ollama did not complete the answer normally"
+            )
+
+        message = response_body.get("message")
+
+        if not isinstance(message, dict):
+            raise InvalidAnswerError(
+                "Ollama returned no answer message"
+            )
+
+        response_text = message.get("content")
+
+        if (
+            not isinstance(response_text, str)
+            or not response_text.strip()
+        ):
+            raise InvalidAnswerError(
+                "Ollama returned no answer text"
             )
 
         try:
             return self._validate_response(
-                generated.text,
+                response_text,
                 evidence,
             )
         except ValueError as exc:
@@ -224,7 +280,7 @@ def main():
             vector_store,
         )
 
-        with genai.Client(api_key=gemini_key) as client:
+        with httpx.Client(trust_env=False) as client:
             answer_service = AnswerService(
                 retrieval_service=retrieval_service,
                 client=client,
@@ -238,12 +294,20 @@ def main():
 
             question = input("Enter your policy question: ")
 
+            role = Role.ANALYST
+            permitted_labels = ROLE_ACCESS_LABELS.get(role, frozenset())
+
+            if not permitted_labels:
+                raise ValueError("This role cannot query policy documents")
+
+            access_labels = []
+
+            for label in permitted_labels:
+                access_labels.append(label.value)
+
             response = answer_service.answer(
                 question=question,
-                authorized_access_labels=[
-                    "Internal",
-                    "Restricted",
-                ],
+                authorized_access_labels=access_labels,
             )
 
             print(

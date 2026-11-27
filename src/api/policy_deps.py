@@ -1,15 +1,17 @@
 import os
 from contextlib import ExitStack
 from pathlib import Path
+import httpx
 
 from dotenv import load_dotenv
 from fastapi import Depends
-from google import genai
 from supabase import create_client
 
 from src.api.deps import Actor, get_actor
 from src.api.errors import ApiError
+
 from src.domain.models import Role
+from src.domain.models import ROLE_ACCESS_LABELS
 from src.rag.answer.answer_service import AnswerService
 from src.rag.embedding.embedding_service import EmbeddingService
 from src.rag.embedding.vector_store import VectorStore
@@ -19,30 +21,33 @@ from src.rag.retrieval.retrieval_service import RetrievalService
 def get_policy_access_labels(
     actor: Actor = Depends(get_actor),
 ) -> list[str]:
-    # Temporary exercise rule.
-    # Restricted access has not yet been assigned to a role.
-    if actor.role in (Role.ANALYST, Role.MANAGER):
-        return ["Internal"]
-
-    raise ApiError(
-        403,
-        "FORBIDDEN",
-        "This role cannot query policy documents.",
+    permitted_labels = ROLE_ACCESS_LABELS.get(
+        actor.role,
+        frozenset(),
     )
 
+    if not permitted_labels:
+        raise ApiError(
+            403,
+            "FORBIDDEN",
+            "This role cannot query policy documents.",
+        )
 
-def get_answer_service():
+    access_labels = []
+
+    for label in permitted_labels:
+        access_labels.append(label.value)
+
+    return sorted(access_labels)
+
+def get_retrieval_service():
     project_directory = Path(__file__).resolve().parents[2]
     rag_directory = project_directory / "src" / "rag"
-    answer_directory = rag_directory / "answer"
 
     load_dotenv(project_directory / ".env")
 
     supabase_url = os.getenv("SUPABASE_URL")
-    supabase_key = (
-        os.getenv("SUPABASE_SERVICE_ROLE_KEY")
-        or os.getenv("SUPABASE_KEY")
-    )
+    supabase_key = os.getenv("SUPABASE_KEY")
     gemini_key = os.getenv("GEMINI_API_KEY")
 
     if not supabase_url or not supabase_key or not gemini_key:
@@ -68,13 +73,34 @@ def get_answer_service():
             )
             stack.callback(embedding_service.close)
 
-            client = stack.enter_context(
-                genai.Client(api_key=gemini_key)
-            )
-
             retrieval_service = RetrievalService(
                 embedding_service,
                 vector_store,
+            )
+
+        except (OSError, ValueError) as exc:
+            raise ApiError(
+                503,
+                "SERVICE_UNAVAILABLE",
+                "Policy retrieval configuration is unavailable.",
+            ) from exc
+
+        yield retrieval_service
+
+def get_answer_service(
+    retrieval_service: RetrievalService = Depends(
+        get_retrieval_service
+    ),
+):
+    project_directory = Path(__file__).resolve().parents[2]
+    answer_directory = (
+        project_directory / "src" / "rag" / "answer"
+    )
+
+    with ExitStack() as stack:
+        try:
+            client = stack.enter_context(
+                httpx.Client(trust_env=False)
             )
 
             answer_service = AnswerService(
@@ -92,7 +118,7 @@ def get_answer_service():
             raise ApiError(
                 503,
                 "SERVICE_UNAVAILABLE",
-                "Policy service configuration is unavailable.",
+                "Policy answer configuration is unavailable.",
             ) from exc
 
         yield answer_service

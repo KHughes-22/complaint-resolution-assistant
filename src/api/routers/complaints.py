@@ -4,6 +4,7 @@ from src.api.deps import Actor, get_actor, get_service
 from src.api.schemas import (COMPLAINT_ID, CloseComplaintRequest, CloseComplaintResult, Complaint, 
 StatusUpdateRequest, StatusUpdateResult) 
 from src.api.routers.exception_handling import exception_handling
+from src.agent import tools
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/complaints") 
@@ -11,37 +12,23 @@ router = APIRouter(prefix="/complaints")
 ComplaintId = Path(pattern=COMPLAINT_ID, examples=["CP00057"]) 
 
 
-@router.get("/{complaint_id}", response_model=Complaint, operation_id="get_complaint")
-def get_complaint(complaint_id: str =  ComplaintId, actor: Actor = Depends(get_actor),
-                  service = Depends(get_service)):
-    result = exception_handling(
-        lambda:
-        service.get_complaint(complaint_id), "Get complaint"
+@router.get(
+    "/{complaint_id}",
+    response_model=Complaint,
+    operation_id="get_complaint",
+)
+def get_complaint(
+    complaint_id: str = ComplaintId,
+    actor: Actor = Depends(get_actor),
+    service=Depends(get_service),
+):
+    return exception_handling(
+        lambda: tools.get_complaint(
+            service=service,
+            complaint_id=complaint_id,
+        ),
+        "Get complaint",
     )
-    history = []
-    for row in result["history"]:
-        history.append({
-            "status_history_id": row["status_history_id"],
-            "new_status": row["new_status"],
-            "comments": row["comments"],
-        })
-
-    requests = []
-    for row in result["linked_service_requests"]:
-        requests.append({
-            "request_id": row["request_id"],
-            "request_type": row["request_type"],
-            "status": row["status"],
-        })
-
-    return {
-        "complaint_id": result["complaint_id"],
-        "category": result["category"],
-        "customer_narrative": result["customer_narrative"],
-        "status": result["status"],
-        "history": history,
-        "linked_service_requests": requests,
-    }
 
 @router.patch("/{complaint_id}/status", response_model=StatusUpdateResult,
                operation_id = "update_complaint_status")

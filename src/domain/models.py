@@ -38,6 +38,26 @@ class Role(str, Enum):
     MANAGER = "Manager"
     SUPERVISOR = "Supervisor"
 
+class AccessLabel(str, Enum):
+    INTERNAL = "Internal"
+    RESTRICTED = "Restricted"
+
+
+#our current document restrictions to the employee.
+#currently only analyst and manager can see internal documents.
+ROLE_ACCESS_LABELS: dict[Role, frozenset[AccessLabel]] = {
+    Role.ANALYST: frozenset({
+        AccessLabel.INTERNAL,
+    }),
+    Role.MANAGER: frozenset({
+        AccessLabel.INTERNAL,
+        AccessLabel.RESTRICTED
+    }),
+    Role.SUPERVISOR: frozenset({
+        AccessLabel.INTERNAL,
+        AccessLabel.RESTRICTED,
+    })
+}
 
 ALLOWED_TRANSITIONS = {
     (ComplaintStatus.OPEN, ComplaintStatus.IN_PROGRESS): {Role.ANALYST},

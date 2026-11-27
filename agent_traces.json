@@ -1,0 +1,239 @@
+{
+  "started_at": "2026-11-27T15:47:36.644857+00:00",
+  "complaint_id": "CMP001",
+  "status": "completed",
+  "tool_calls": [
+    {
+      "tool": "get_complaint",
+      "arguments": {
+        "complaint_id": "CMP001"
+      },
+      "status": "success",
+      "result": {
+        "complaint_id": "CMP001",
+        "customer_id": "CUS001",
+        "category": "Fee Dispute",
+        "customer_narrative": "Unexpected overdraft fee",
+        "status": "OPEN",
+        "history": [
+          {
+            "status_history_id": 1,
+            "new_status": "OPEN",
+            "comments": "Complaint created"
+          },
+          {
+            "status_history_id": 32,
+            "new_status": "IN_PROGRESS",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 33,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 34,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 36,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 37,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 38,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 39,
+            "new_status": "UNDER_REVIEW",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 40,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 41,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 42,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 43,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 44,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 45,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 46,
+            "new_status": "IN_PROGRESS",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 47,
+            "new_status": "UNDER_REVIEW",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 48,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 50,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 51,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 52,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 53,
+            "new_status": "CLOSED",
+            "comments": "string"
+          }
+        ],
+        "linked_service_requests": [
+          {
+            "request_id": "SR001",
+            "request_type": "Address Change",
+            "status": "CLOSED"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "search_policy",
+      "arguments": {
+        "query": "Fee Dispute"
+      },
+      "status": "success",
+      "result": [
+        {
+          "chunk_id": "chunk_049",
+          "text": "• Valid disclosed fee applied as designed.\n• Duplicate or repeated fee.\n• Incorrect product or account configuration.\n• Fee triggered by customer/account event.\n• Service error or delayed correction.\n• Outdated or unclear communication.\n• Insufficient evidence requiring clarification.",
+          "score": 0.743660092353821,
+          "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "section_name": "4. Common Root Causes",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        },
+        {
+          "chunk_id": "chunk_046",
+          "text": "Covers monthly account fees, transaction/service fees, non-sufficient-funds fees, card fees, foreign-exchange/service charges, duplicate charges, interest-calculation concerns and fee-disclosure complaints.",
+          "score": 0.738867163658142,
+          "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "section_name": "1. Scope and Complaint Types",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        },
+        {
+          "chunk_id": "chunk_048",
+          "text": "• Validate identity before customer-specific retrieval.\n• Retrieve account/product and relevant transaction/fee history.\n• Identify the applicable current product terms or fee guidance.\n• Compare expected fee conditions with operational evidence.\n• Document missing evidence and do not infer product eligibility.\n• Prepare finding and options; do not promise redress.",
+          "score": 0.721091113123033,
+          "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "section_name": "3. Investigation Sequence",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        }
+      ]
+    }
+  ],
+  "final_generation_started": true,
+  "answer": {
+    "answer": "The analyst should validate identity before retrieving account/product information and compare expected fee conditions with operational evidence to identify the root cause.",
+    "supported": true,
+    "citations": [
+      {
+        "document": "Fee, Charge and Interest Complaint Playbook",
+        "section": "3. Investigation Sequence",
+        "version": "2",
+        "source_id": "KB-003"
+      }
+    ],
+    "limitations": []
+  },
+  "finished_at": "2026-11-27T15:47:41.449055+00:00",
+  "policy_evidence": [
+    {
+      "chunk_id": "chunk_049",
+      "text": "• Valid disclosed fee applied as designed.\n• Duplicate or repeated fee.\n• Incorrect product or account configuration.\n• Fee triggered by customer/account event.\n• Service error or delayed correction.\n• Outdated or unclear communication.\n• Insufficient evidence requiring clarification.",
+      "score": 0.743660092353821,
+      "metadata": {
+        "source_id": "KB-003",
+        "title": "Fee, Charge and Interest Complaint Playbook",
+        "section_name": "4. Common Root Causes",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_046",
+      "text": "Covers monthly account fees, transaction/service fees, non-sufficient-funds fees, card fees, foreign-exchange/service charges, duplicate charges, interest-calculation concerns and fee-disclosure complaints.",
+      "score": 0.738867163658142,
+      "metadata": {
+        "source_id": "KB-003",
+        "title": "Fee, Charge and Interest Complaint Playbook",
+        "section_name": "1. Scope and Complaint Types",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_048",
+      "text": "• Validate identity before customer-specific retrieval.\n• Retrieve account/product and relevant transaction/fee history.\n• Identify the applicable current product terms or fee guidance.\n• Compare expected fee conditions with operational evidence.\n• Document missing evidence and do not infer product eligibility.\n• Prepare finding and options; do not promise redress.",
+      "score": 0.721091113123033,
+      "metadata": {
+        "source_id": "KB-003",
+        "title": "Fee, Charge and Interest Complaint Playbook",
+        "section_name": "3. Investigation Sequence",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    }
+  ]
+}
