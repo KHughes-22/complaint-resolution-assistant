@@ -1,0 +1,239 @@
+{
+  "tools": [
+    {
+      "name": "get_complaint",
+      "description": "Read complaint details, the linked customer ID, history and linked service requests. Does not change data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "complaint_id": {
+            "type": "string",
+            "pattern": "^CMP[0-9]{3}$"
+          }
+        },
+        "required": [
+          "complaint_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "complaint_id": {
+            "type": "string"
+          },
+          "customer_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "customer_narrative": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          },
+          "status": {
+            "type": "string"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status_history_id": {
+                  "type": "integer"
+                },
+                "new_status": {
+                  "type": "string"
+                },
+                "comments": {
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "status_history_id",
+                "new_status",
+                "comments"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "linked_service_requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "type": "string"
+                },
+                "request_type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "request_id",
+                "request_type",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "complaint_id",
+          "customer_id",
+          "category",
+          "customer_narrative",
+          "status",
+          "history",
+          "linked_service_requests"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_customer",
+      "description": "Read a customer summary. During an investigation, use the customer_id returned by get_complaint. Does not change data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "first_name",
+          "last_name",
+          "segment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_policy",
+      "description": "Retrieve policy evidence the actor is authorized to read. Return chunks, similarity scores and source metadata, not a generated answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Search using the complaint issue or narrative, not record IDs."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 3
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "chunks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chunk_id": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "metadata": {
+                  "type": "object",
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "section_name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "access_label": {
+                      "type": "string",
+                      "enum": [
+                        "Internal",
+                        "Restricted"
+                      ]
+                    },
+                    "status": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source_id",
+                    "title",
+                    "section_name",
+                    "version",
+                    "access_label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "chunk_id",
+                "text",
+                "score",
+                "metadata"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "chunks"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

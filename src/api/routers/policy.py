@@ -17,7 +17,6 @@ from src.rag.retrieval.retrieval_service import (
 )
 from pydantic import ValidationError
 
-from src.agent import tools
 from src.agent.schema import (
     PolicyEvidence,
     PolicySearchRequest,
@@ -101,23 +100,28 @@ def search_policy(
     ),
 ):
     try:
-        return tools.search_policy(
-            retrieval_service=retrieval_service,
+        results = retrieval_service.retrieve(
             query=request.query,
             top_k=request.top_k,
             authorized_access_labels=authorized_access_labels,
         )
+
+        evidence = []
+        for result in results:
+            chunk = PolicyEvidence.model_validate(result)
+
+            if chunk.metadata.access_label.value not in authorized_access_labels:
+                raise ValueError(
+                    "Retrieved evidence exceeds the actor's access permissions"
+                )
+
+            evidence.append(chunk)
+
+        return evidence
 
     except RetrievalUnavailableError as exc:
         raise ApiError(
             503,
             "SERVICE_UNAVAILABLE",
             "Policy retrieval service unavailable.",
-        ) from exc
-
-    except (ValidationError, ValueError) as exc:
-        raise ApiError(
-            502,
-            "INVALID_EVIDENCE",
-            "Retrieved policy evidence failed validation.",
         ) from exc
