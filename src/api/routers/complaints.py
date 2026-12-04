@@ -79,7 +79,8 @@ def close_complaint(complaint_id: str, close_complaint: CloseComplaintRequest,
     return exception_handling(
         lambda: service.close(
         complaint_id,
-        close_complaint = close_complaint.resolution.compensation_usd,
+        close_complaint = close_complaint,
+        compensation_usd = close_complaint.resolution.compensation_usd,
         role = actor.role,
         actor_id = actor.actor_id,
         reason = close_complaint.reason,

@@ -10,7 +10,7 @@ from typing import Annotated, List, Optional
 from pydantic import BaseModel, ConfigDict, Field 
 from src.domain.models import Category, Channel, ComplaintStatus, Priority 
 
-  
+
 
 CUSTOMER_ID = r"^CUS[0-9]{3}$" 
 ACCOUNT_ID = r"^A[0-9]{5}$" 

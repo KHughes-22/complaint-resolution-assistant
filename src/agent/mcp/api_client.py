@@ -1,25 +1,17 @@
-"""FastMCP adapters for the three existing read-only FastAPI operations."""
+"""Shared HTTP adapter and schema validation for the two read MCP servers."""
 
 import json
 import os
 from pathlib import Path
-from typing import Annotated
-from urllib.parse import quote
 
 import httpx
-from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 from fastmcp.server.dependencies import get_http_headers
 from jsonschema import Draft202012Validator, ValidationError
-from pydantic import Field
 
-API_BASE_URL = os.getenv(
-    "BANKING_API_BASE_URL",
-    "http://127.0.0.1:8000",
-)
+
 MCP_DIRECTORY = Path(__file__).resolve().parent
-PROJECT_DIRECTORY = MCP_DIRECTORY.parents[2]
-
+API_BASE_URL = os.getenv("BANKING_API_BASE_URL", "http://127.0.0.1:8000")
 SCHEMA_PATH = Path(
     os.getenv(
         "MCP_SCHEMA_PATH",
@@ -35,8 +27,6 @@ for entry in schema_document["tools"]:
     tool_contracts[entry["name"]] = entry
     Draft202012Validator.check_schema(entry["inputSchema"])
     Draft202012Validator.check_schema(entry["outputSchema"])
-
-mcp = FastMCP("Banking Investigation Tools")
 
 
 def get_actor_headers() -> dict:
@@ -111,51 +101,3 @@ async def call_api(tool_name, path, arguments, payload=None):
         raise ToolError("INVALID_RESPONSE: The result failed validation.") from exc
 
     return result
-
-
-@mcp.tool(output_schema=tool_contracts["get_complaint"]["outputSchema"])
-async def get_complaint(
-    complaint_id: Annotated[str, Field(strict=True, pattern=r"^CMP[0-9]{3}$")],
-) -> dict:
-    """Read a complaint, linked customer ID, history and linked service requests."""
-    return await call_api(
-        "get_complaint",
-        "/complaints/" + quote(complaint_id, safe=""),
-        {"complaint_id": complaint_id},
-    )
-
-
-@mcp.tool(output_schema=tool_contracts["get_customer"]["outputSchema"])
-async def get_customer(
-    customer_id: Annotated[str, Field(strict=True, pattern=r"^CUS[0-9]{3}$")],
-) -> dict:
-    """Read a customer summary. Use the customer_id returned by get_complaint."""
-    return await call_api(
-        "get_customer",
-        "/customers/" + quote(customer_id, safe=""),
-        {"customer_id": customer_id},
-    )
-
-
-@mcp.tool(output_schema=tool_contracts["search_policy"]["outputSchema"])
-async def search_policy(
-    query: Annotated[str, Field(strict=True, min_length=1, pattern=r"\S")],
-    top_k: Annotated[int, Field(strict=True, gt=0)] = 3,
-) -> dict:
-    """Retrieve permitted policy chunks. Search using the issue, not record IDs."""
-    arguments = {"query": query, "top_k": top_k}
-    return await call_api(
-        "search_policy",
-        "/policy/search",
-        arguments,
-        payload=arguments,
-    )
-
-
-if __name__ == "__main__":
-    mcp.run(
-        transport="http",
-        host="127.0.0.1",
-        port=8001,
-        path="/mcp",
-    )
