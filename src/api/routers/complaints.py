@@ -2,7 +2,7 @@ import logging
 from fastapi import APIRouter, Depends, Path 
 from src.api.deps import Actor, get_actor, get_service 
 from src.api.schemas import (COMPLAINT_ID, CloseComplaintRequest, CloseComplaintResult, Complaint, 
-StatusUpdateRequest, StatusUpdateResult,
+StatusUpdateRequest, StatusUpdateResult, ComplaintSummary,
 ServiceRequest, StatusHistoryRow) 
 from src.api.routers.exception_handling import exception_handling
 
@@ -56,6 +56,12 @@ def get_complaint(
         history=history,
         linked_service_requests=requests,
     )
+
+
+@router.get("",response_model=list[ComplaintSummary], operation_id="get_all_complaints",)
+def get_all_complaints(actor: Actor = Depends(get_actor), service = Depends(get_service)):
+    return exception_handling(lambda: service.get_all_complaints(), "Complaints")
+
 
 @router.patch("/{complaint_id}/status", response_model=StatusUpdateResult,
                operation_id = "update_complaint_status")

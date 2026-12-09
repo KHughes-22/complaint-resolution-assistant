@@ -23,7 +23,7 @@ from src.domain.models import (
     needs_approval,
     transition_problem,
 )
-from src.schema.complaint import NewComplaint
+from src.schema.complaint import NewComplaint, ComplaintSummary
 from src.schema.history import History
 
 
@@ -78,6 +78,15 @@ class ComplaintService:
             "last_name": customer["last_name"],
             "segment": customer["segment"],
         }
+
+    def get_all_complaints(self):
+        with self.db.transaction() as conn:
+            repos = self.repositories(conn)
+            complaints = repos.complaints.get_all_complaints()
+        return complaints
+
+
+    
     def get_accounts(self, customer_id):
         with self.db.transaction() as conn:
             repos = self.repositories(conn)

@@ -13,6 +13,8 @@ create_app() takes optional db and service objects so tests can pass their own.
 """ 
 
 from fastapi import FastAPI 
+from fastapi.middleware.cors import CORSMiddleware
+
 from src.api.errors import install_error_handlers 
 from src.api.routers import health 
 from src.api.routers import customers
@@ -39,3 +41,9 @@ def create_app(db=None, service=None):
   
 
 app = create_app() 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)

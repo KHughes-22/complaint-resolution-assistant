@@ -1,0 +1,58 @@
+[
+  {
+    "complaint_id": "CMP001",
+    "customer_id": "CUS001",
+    "category": "Fee Dispute",
+    "customer_narrative": "An unexpected overdraft fee appeared on my account.",
+    "status": "OPEN",
+    "history": [
+      {
+        "status_history_id": 1,
+        "new_status": "OPEN",
+        "comments": "Complaint created. Fee details require investigation."
+      }
+    ],
+    "linked_service_requests": []
+  },
+  {
+    "complaint_id": "CMP002",
+    "customer_id": "CUS002",
+    "category": "Service Delay",
+    "customer_narrative": "My address change has not been completed.",
+    "status": "OPEN",
+    "history": [
+      {
+        "status_history_id": 2,
+        "new_status": "OPEN",
+        "comments": "Complaint created. Address change remains outstanding."
+      }
+    ],
+    "linked_service_requests": [
+      {
+        "request_id": "SR002",
+        "request_type": "Address Change",
+        "status": "OPEN"
+      }
+    ]
+  },
+  {
+    "complaint_id": "CMP003",
+    "customer_id": "CUS003",
+    "category": "Account Access",
+    "customer_narrative": "I cannot access my account through online banking.",
+    "status": "CLOSED",
+    "history": [
+      {
+        "status_history_id": 3,
+        "new_status": "OPEN",
+        "comments": "Complaint created."
+      },
+      {
+        "status_history_id": 4,
+        "new_status": "CLOSED",
+        "comments": "Customer confirmed that online banking access was restored."
+      }
+    ],
+    "linked_service_requests": []
+  }
+]

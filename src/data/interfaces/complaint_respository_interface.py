@@ -6,6 +6,9 @@ class ComplaintRepositoryInterface(ABC):
     @abstractmethod
     def get_by_id(self, compalint_id: str) -> Optional[dict]:
         pass
+    @abstractmethod 
+    def get_all_complaints(self) -> list[dict]:
+        pass
     @abstractmethod
     def add(self, compalint: Complaint) -> None:
         pass

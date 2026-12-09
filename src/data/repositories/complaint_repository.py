@@ -25,6 +25,25 @@ class ComplaintRepository(ComplaintRepositoryInterface):
         
         return dict(row)
 
+    def get_all_complaints(self) -> list[dict]:
+        response = self.session.execute(
+            text("""
+                SELECT
+                    complaint_id,
+                    customer_id,
+                    category,
+                    customer_narrative,
+                    status
+                FROM complaint
+                ORDER BY complaint_id
+            """)
+        )
+        rows = response.mappings().all()
+        result = []
+        for row in rows:
+            result.append(row)
+        return result
+
     def list_all(self, customer_id: str) -> list[dict]:
         response = self.session.execute(
             text("""

@@ -64,6 +64,13 @@ class Complaint(Strict):
     history: list[StatusHistoryRow]
     linked_service_requests: list[ServiceRequest]
 
+class ComplaintSummary(Strict):
+    complaint_id: str
+    customer_id: str
+    category: str
+    customer_narrative: str = Field(min_length=5, max_length=500)
+    status: str
+
 
 #this class could also be review_decision. cannot find contract with rules for these
 class StatusUpdateResult(Strict):
