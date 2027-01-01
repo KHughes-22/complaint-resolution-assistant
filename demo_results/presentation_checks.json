@@ -1,0 +1,171 @@
+{
+  "started_at": "2026-11-27T14:34:34.761272+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "actor_role": "Analyst",
+  "customer_id": "CUS001",
+  "complaint_id": "CMP001",
+  "question": "What information must be included in a complaint acknowledgement?",
+  "expected_access_labels": [
+    "Internal"
+  ],
+  "scope": "Read-only API checks. Does not verify MCP, agent orchestration, source factuality, full access isolation, or write operations.",
+  "checks": [
+    {
+      "name": "Process liveness",
+      "path": "/health/live",
+      "request": null,
+      "expected_status": 200,
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 0.004,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "Database readiness",
+      "path": "/health/ready",
+      "request": null,
+      "expected_status": 200,
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 0.236,
+      "response": {
+        "status": "ready",
+        "checks": {
+          "complaint_db": "ok"
+        }
+      }
+    },
+    {
+      "name": "Customer lookup",
+      "path": "/customers/CUS001",
+      "request": null,
+      "expected_status": 200,
+      "passed": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "Account lookup",
+      "path": "/customers/CUS001/accounts",
+      "request": null,
+      "expected_status": 200,
+      "passed": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "Complaint lookup",
+      "path": "/complaints/CMP001",
+      "request": null,
+      "expected_status": 200,
+      "passed": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "Missing actor rejected",
+      "path": "/customers/CUS001",
+      "request": null,
+      "expected_status": 401,
+      "passed": true,
+      "http_status": 401,
+      "elapsed_seconds": 0.002,
+      "response": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Missing or invalid X-Actor-Id header.",
+          "correlation_id": "",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "name": "Invalid complaint ID rejected",
+      "path": "/complaints/INVALID",
+      "request": null,
+      "expected_status": 422,
+      "passed": true,
+      "http_status": 422,
+      "elapsed_seconds": 0.003,
+      "response": {
+        "detail": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "path",
+              "complaint_id"
+            ],
+            "msg": "String should match pattern '^CMP[0-9]{3}$'",
+            "input": "INVALID",
+            "ctx": {
+              "pattern": "^CMP[0-9]{3}$"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Blank policy query rejected",
+      "path": "/policy/search",
+      "request": {
+        "query": "   ",
+        "top_k": 3
+      },
+      "expected_status": 422,
+      "passed": false,
+      "http_status": 404,
+      "elapsed_seconds": 0.002,
+      "response": {
+        "detail": "Not Found"
+      },
+      "error": "Expected HTTP 422; received 404"
+    },
+    {
+      "name": "Policy evidence lookup",
+      "path": "/policy/search",
+      "request": {
+        "query": "What information must be included in a complaint acknowledgement?",
+        "top_k": 3
+      },
+      "expected_status": 200,
+      "passed": false,
+      "http_status": 404,
+      "elapsed_seconds": 0.001,
+      "response": {
+        "detail": "Not Found"
+      },
+      "error": "Expected HTTP 200; received 404"
+    },
+    {
+      "name": "Policy answer generation",
+      "path": "/policy/query",
+      "request": {
+        "question": "What information must be included in a complaint acknowledgement?"
+      },
+      "expected_status": 200,
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 6.132,
+      "response": {
+        "answer": "The complaint acknowledgement must include the date, channel, plain-language summary of what was understood, and the owner or team with next action.",
+        "supported": true,
+        "citations": [
+          {
+            "document": "Customer Service, Communication and Accessibility Standard",
+            "section": "2. Acknowledgement Content",
+            "version": "2",
+            "source_id": "KB-005"
+          },
+          {
+            "document": "Enterprise Complaint Management Policy",
+            "section": "5. Acknowledgement and Ownership",
+            "version": "3",
+            "source_id": "KB-001"
+          }
+        ],
+        "limitations": []
+      },
+      "answer_supported": true,
+      "review_note": "Human review required for factual support. An abstention can pass the response-contract check."
+    }
+  ]
+}

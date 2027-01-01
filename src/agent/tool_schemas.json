@@ -1,0 +1,410 @@
+{
+  "tools": [
+    {
+      "name": "get_complaint",
+      "description": "Read permitted complaint context.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "complaint_id": {
+            "type": "string",
+            "pattern": "^CMP[0-9]{3}$"
+          }
+        },
+        "required": [
+          "complaint_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "complaint_id": {
+            "type": "string",
+            "pattern": "^CMP[0-9]{3}$"
+          },
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^ACC[0-9]{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "customer_narrative": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Validate the value against the current domain enum at runtime."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "priority": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "created_at": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status_history_id": {
+                  "type": "integer"
+                },
+                "complaint_id": {
+                  "type": "string",
+                  "pattern": "^CMP[0-9]{3}$"
+                },
+                "old_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "new_status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "changed_by": {
+                  "type": "string",
+                  "pattern": "^EMP[0-9]{3}$"
+                },
+                "comments": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status_timestamp": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "description": "Timestamp serialized by the existing API."
+                }
+              },
+              "required": [
+                "status_history_id",
+                "new_status",
+                "changed_by",
+                "status_timestamp"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "service_requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "request_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "created_date": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "complaint_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "request_id",
+                "request_type",
+                "status",
+                "created_date"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "complaint_id",
+          "customer_id",
+          "account_id",
+          "customer_narrative",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_customer",
+      "description": "Read a permitted customer summary.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          },
+          "first_name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "last_name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "segment": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_customer_accounts",
+      "description": "Read permitted customer account summaries.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "account_id": {
+              "type": "string",
+              "pattern": "^ACC[0-9]{3}$"
+            },
+            "customer_id": {
+              "type": "string",
+              "pattern": "^CUS[0-9]{3}$"
+            },
+            "account_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "open_date": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "account_id",
+            "customer_id",
+            "account_type",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "search_policy",
+      "description": "Search policy evidence the actor is authorized to read. Return retrieved chunks, similarity scores and source metadata.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Policy search text. Whitespace-only values are invalid."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 3
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "chunk_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "score": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "section_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "access_label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "description": "Validate with AccessLabel and the actor permissions at runtime."
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "checksum": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "effective_date": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "document_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "section_slug": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sequence_number": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "source_id",
+                "title",
+                "section_name",
+                "version",
+                "access_label"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "chunk_id",
+            "text",
+            "score",
+            "metadata"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Retrieved policy evidence chunks."
+      }
+    }
+  ]
+}

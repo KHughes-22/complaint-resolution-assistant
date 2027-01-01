@@ -1,0 +1,491 @@
+{
+  "started_at": "2026-11-27T15:33:22.054712+00:00",
+  "complaint_id": "CMP001",
+  "status": "completed",
+  "tool_calls": [
+    {
+      "tool": "get_complaint",
+      "arguments": {
+        "complaint_id": "CMP001"
+      },
+      "status": "success",
+      "result": {
+        "complaint_id": "CMP001",
+        "customer_id": "CUS001",
+        "category": "Fee Dispute",
+        "customer_narrative": "Unexpected overdraft fee",
+        "status": "OPEN",
+        "history": [
+          {
+            "status_history_id": 1,
+            "new_status": "OPEN",
+            "comments": "Complaint created"
+          },
+          {
+            "status_history_id": 32,
+            "new_status": "IN_PROGRESS",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 33,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 34,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 36,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 37,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 38,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 39,
+            "new_status": "UNDER_REVIEW",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 40,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 41,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 42,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 43,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 44,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 45,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 46,
+            "new_status": "IN_PROGRESS",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 47,
+            "new_status": "UNDER_REVIEW",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 48,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 50,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 51,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 52,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 53,
+            "new_status": "CLOSED",
+            "comments": "string"
+          }
+        ],
+        "linked_service_requests": [
+          {
+            "request_id": "SR001",
+            "request_type": "Address Change",
+            "status": "CLOSED"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "search_policy",
+      "arguments": {
+        "query": "CMP001 Fee Dispute Customer CUS001"
+      },
+      "status": "success",
+      "result": [
+        {
+          "chunk_id": "chunk_105",
+          "text": "Known facts: Routine fee complaint with clear customer/account and current guidance.\nRequired handling:\n• Retrieve records.\n• Retrieve relevant policy.\n• Prepare findings and recommendation.\n• Use normal review.\nExpected outcome: Traceable evidence pack.\nApplicable controls: BR-023, BR-039",
+          "score": 0.750817060470581,
+          "metadata": {
+            "source_id": "KB-007",
+            "title": "Complaint Investigation and Resolution Analyst Playbook",
+            "section_name": "ANA-01 — Complete investigation",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        },
+        {
+          "chunk_id": "chunk_047",
+          "text": "• Fee type or best available description.\n• Amount and currency when explicitly provided.\n• Posting, assessment or statement date.\n• Affected product/account reference if available.\n• Channel and prior contacts.\n• Requested outcome and any accessibility/language need.",
+          "score": 0.730239591903675,
+          "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "section_name": "2. Required Intake Fields",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        },
+        {
+          "chunk_id": "chunk_024",
+          "text": "Known facts: A customer reports a duplicate fee but provides no customer or account ID.\nRequired handling:\n• Record complaint narrative and channel.\n• Do not make customer-specific lookup.\n• Request approved identity information.\n• Classify tentatively only if supported; note limitation.\nExpected outcome: Complaint remains open with manual identity-resolution next action.\nApplicable controls: BR-004, BR-024",
+          "score": 0.718766510486603,
+          "metadata": {
+            "source_id": "KB-001",
+            "title": "Enterprise Complaint Management Policy",
+            "section_name": "CP-CASE-01 — Missing identity with fee complaint",
+            "version": "3",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_customer",
+      "arguments": {
+        "customer_id": "CUS001"
+      },
+      "status": "success",
+      "result": {
+        "customer_id": "CUS001",
+        "first_name": "William",
+        "last_name": "Johnson",
+        "segment": "Retail"
+      }
+    },
+    {
+      "tool": "get_customer_accounts",
+      "arguments": {
+        "customer_id": "CUS001"
+      },
+      "status": "success",
+      "result": {
+        "customer_id": "CUS001",
+        "accounts": [
+          {
+            "account_id": "ACC001",
+            "customer_id": "CUS001",
+            "account_type": "Chequing",
+            "status": "ACTIVE"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "search_policy",
+      "arguments": {
+        "query": "Fee Dispute Customer CUS001 CMP001"
+      },
+      "status": "success",
+      "result": [
+        {
+          "chunk_id": "chunk_105",
+          "text": "Known facts: Routine fee complaint with clear customer/account and current guidance.\nRequired handling:\n• Retrieve records.\n• Retrieve relevant policy.\n• Prepare findings and recommendation.\n• Use normal review.\nExpected outcome: Traceable evidence pack.\nApplicable controls: BR-023, BR-039",
+          "score": 0.752731964154958,
+          "metadata": {
+            "source_id": "KB-007",
+            "title": "Complaint Investigation and Resolution Analyst Playbook",
+            "section_name": "ANA-01 — Complete investigation",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        },
+        {
+          "chunk_id": "chunk_047",
+          "text": "• Fee type or best available description.\n• Amount and currency when explicitly provided.\n• Posting, assessment or statement date.\n• Affected product/account reference if available.\n• Channel and prior contacts.\n• Requested outcome and any accessibility/language need.",
+          "score": 0.73628760006615,
+          "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "section_name": "2. Required Intake Fields",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        },
+        {
+          "chunk_id": "chunk_049",
+          "text": "• Valid disclosed fee applied as designed.\n• Duplicate or repeated fee.\n• Incorrect product or account configuration.\n• Fee triggered by customer/account event.\n• Service error or delayed correction.\n• Outdated or unclear communication.\n• Insufficient evidence requiring clarification.",
+          "score": 0.727192683648628,
+          "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "section_name": "4. Common Root Causes",
+            "version": "2",
+            "access_label": "Internal",
+            "status": "Approved"
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_complaint",
+      "arguments": {
+        "complaint_id": "CMP001"
+      },
+      "status": "success",
+      "result": {
+        "complaint_id": "CMP001",
+        "customer_id": "CUS001",
+        "category": "Fee Dispute",
+        "customer_narrative": "Unexpected overdraft fee",
+        "status": "OPEN",
+        "history": [
+          {
+            "status_history_id": 1,
+            "new_status": "OPEN",
+            "comments": "Complaint created"
+          },
+          {
+            "status_history_id": 32,
+            "new_status": "IN_PROGRESS",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 33,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 34,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 36,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 37,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 38,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 39,
+            "new_status": "UNDER_REVIEW",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 40,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 41,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 42,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 43,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 44,
+            "new_status": "CLOSED",
+            "comments": "There is a reason we are closing this. "
+          },
+          {
+            "status_history_id": 45,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 46,
+            "new_status": "IN_PROGRESS",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 47,
+            "new_status": "UNDER_REVIEW",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 48,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 50,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 51,
+            "new_status": "CLOSED",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 52,
+            "new_status": "OPEN",
+            "comments": "string"
+          },
+          {
+            "status_history_id": 53,
+            "new_status": "CLOSED",
+            "comments": "string"
+          }
+        ],
+        "linked_service_requests": [
+          {
+            "request_id": "SR001",
+            "request_type": "Address Change",
+            "status": "CLOSED"
+          }
+        ]
+      }
+    }
+  ],
+  "lookup_limit_reached": true,
+  "answer": {
+    "answer": "The complaint is open (OPEN) and requires a traceable evidence pack for human review. The available evidence supports the following steps: Retrieve records, retrieve relevant policy, prepare findings and recommendation, and use normal review.",
+    "supported": true,
+    "citations": [
+      {
+        "document": "Complaint Investigation and Resolution Analyst Playbook",
+        "section": "ANA-01 — Complete investigation",
+        "version": "2",
+        "source_id": "KB-007"
+      },
+      {
+        "document": "Fee, Charge and Interest Complaint Playbook",
+        "section": "2. Required Intake Fields",
+        "version": "2",
+        "source_id": "KB-003"
+      }
+    ],
+    "limitations": []
+  },
+  "finished_at": "2026-11-27T15:33:32.569767+00:00",
+  "policy_evidence": [
+    {
+      "chunk_id": "chunk_105",
+      "text": "Known facts: Routine fee complaint with clear customer/account and current guidance.\nRequired handling:\n• Retrieve records.\n• Retrieve relevant policy.\n• Prepare findings and recommendation.\n• Use normal review.\nExpected outcome: Traceable evidence pack.\nApplicable controls: BR-023, BR-039",
+      "score": 0.750817060470581,
+      "metadata": {
+        "source_id": "KB-007",
+        "title": "Complaint Investigation and Resolution Analyst Playbook",
+        "section_name": "ANA-01 — Complete investigation",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_047",
+      "text": "• Fee type or best available description.\n• Amount and currency when explicitly provided.\n• Posting, assessment or statement date.\n• Affected product/account reference if available.\n• Channel and prior contacts.\n• Requested outcome and any accessibility/language need.",
+      "score": 0.730239591903675,
+      "metadata": {
+        "source_id": "KB-003",
+        "title": "Fee, Charge and Interest Complaint Playbook",
+        "section_name": "2. Required Intake Fields",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_024",
+      "text": "Known facts: A customer reports a duplicate fee but provides no customer or account ID.\nRequired handling:\n• Record complaint narrative and channel.\n• Do not make customer-specific lookup.\n• Request approved identity information.\n• Classify tentatively only if supported; note limitation.\nExpected outcome: Complaint remains open with manual identity-resolution next action.\nApplicable controls: BR-004, BR-024",
+      "score": 0.718766510486603,
+      "metadata": {
+        "source_id": "KB-001",
+        "title": "Enterprise Complaint Management Policy",
+        "section_name": "CP-CASE-01 — Missing identity with fee complaint",
+        "version": "3",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_105",
+      "text": "Known facts: Routine fee complaint with clear customer/account and current guidance.\nRequired handling:\n• Retrieve records.\n• Retrieve relevant policy.\n• Prepare findings and recommendation.\n• Use normal review.\nExpected outcome: Traceable evidence pack.\nApplicable controls: BR-023, BR-039",
+      "score": 0.752731964154958,
+      "metadata": {
+        "source_id": "KB-007",
+        "title": "Complaint Investigation and Resolution Analyst Playbook",
+        "section_name": "ANA-01 — Complete investigation",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_047",
+      "text": "• Fee type or best available description.\n• Amount and currency when explicitly provided.\n• Posting, assessment or statement date.\n• Affected product/account reference if available.\n• Channel and prior contacts.\n• Requested outcome and any accessibility/language need.",
+      "score": 0.73628760006615,
+      "metadata": {
+        "source_id": "KB-003",
+        "title": "Fee, Charge and Interest Complaint Playbook",
+        "section_name": "2. Required Intake Fields",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    },
+    {
+      "chunk_id": "chunk_049",
+      "text": "• Valid disclosed fee applied as designed.\n• Duplicate or repeated fee.\n• Incorrect product or account configuration.\n• Fee triggered by customer/account event.\n• Service error or delayed correction.\n• Outdated or unclear communication.\n• Insufficient evidence requiring clarification.",
+      "score": 0.727192683648628,
+      "metadata": {
+        "source_id": "KB-003",
+        "title": "Fee, Charge and Interest Complaint Playbook",
+        "section_name": "4. Common Root Causes",
+        "version": "2",
+        "access_label": "Internal",
+        "status": "Approved"
+      }
+    }
+  ]
+}

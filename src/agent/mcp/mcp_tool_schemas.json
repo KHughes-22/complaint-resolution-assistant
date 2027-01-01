@@ -1,0 +1,555 @@
+{
+  "tools": [
+    {
+      "name": "get_complaint",
+      "description": "Read complaint details, the linked customer ID, history and linked service requests. Does not change data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "complaint_id": {
+            "type": "string",
+            "pattern": "^CMP[0-9]{3}$"
+          }
+        },
+        "required": [
+          "complaint_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "complaint_id": {
+            "type": "string"
+          },
+          "customer_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "customer_narrative": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          },
+          "status": {
+            "type": "string"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status_history_id": {
+                  "type": "integer"
+                },
+                "new_status": {
+                  "type": "string"
+                },
+                "comments": {
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "status_history_id",
+                "new_status",
+                "comments"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "linked_service_requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "type": "string"
+                },
+                "request_type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "request_id",
+                "request_type",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "complaint_id",
+          "customer_id",
+          "category",
+          "customer_narrative",
+          "status",
+          "history",
+          "linked_service_requests"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_customer",
+      "description": "Read a customer summary. During an investigation, use the customer_id returned by get_complaint. Does not change data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "first_name",
+          "last_name",
+          "segment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_accounts",
+      "description": "Read account summaries for the customer linked to a complaint. Returns account identifiers, types and statuses; not balances or transaction history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "pattern": "^CUS[0-9]{3}$"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account_id": {
+                  "type": "string"
+                },
+                "customer_id": {
+                  "type": "string",
+                  "pattern": "^CUS[0-9]{3}$"
+                },
+                "account_type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "account_id",
+                "customer_id",
+                "account_type",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "customer_id",
+          "accounts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_policy",
+      "description": "Retrieve policy evidence the actor is authorized to read. Return chunks, similarity scores and source metadata, not a generated answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Search using the complaint issue or narrative, not record IDs."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 3
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "chunks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chunk_id": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "metadata": {
+                  "type": "object",
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "section_name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "access_label": {
+                      "type": "string",
+                      "enum": [
+                        "Internal",
+                        "Restricted"
+                      ]
+                    },
+                    "status": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source_id",
+                    "title",
+                    "section_name",
+                    "version",
+                    "access_label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "chunk_id",
+                "text",
+                "score",
+                "metadata"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "chunks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_policy_metadata",
+      "description": "Read stored metadata for an exact permitted policy source and version. Missing dates or status are not inferred.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "version"
+        ],
+        "title": "PolicyMetadataQuery",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "AccessLabel": {
+            "enum": [
+              "Internal",
+              "Restricted"
+            ],
+            "title": "AccessLabel",
+            "type": "string"
+          }
+        },
+        "properties": {
+          "source_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Version",
+            "type": "string"
+          },
+          "access_label": {
+            "$ref": "#/$defs/AccessLabel"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "effective_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Effective Date"
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Document Type"
+          }
+        },
+        "required": [
+          "source_id",
+          "title",
+          "version",
+          "access_label"
+        ],
+        "title": "PolicyMetadata",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_policy_section",
+      "description": "Read all stored chunks for an exact permitted policy section and version, ordered by numeric chunk ID. Copy section_name from search evidence.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Version",
+            "type": "string"
+          },
+          "section_name": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Section Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "version",
+          "section_name"
+        ],
+        "title": "PolicySectionQuery",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "AccessLabel": {
+            "enum": [
+              "Internal",
+              "Restricted"
+            ],
+            "title": "AccessLabel",
+            "type": "string"
+          },
+          "PolicySectionChunk": {
+            "additionalProperties": false,
+            "properties": {
+              "chunk_id": {
+                "pattern": "^chunk_[0-9]+$",
+                "title": "Chunk Id",
+                "type": "string"
+              },
+              "text": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "chunk_id",
+              "text"
+            ],
+            "title": "PolicySectionChunk",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "source_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Version",
+            "type": "string"
+          },
+          "access_label": {
+            "$ref": "#/$defs/AccessLabel"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "effective_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Effective Date"
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Document Type"
+          },
+          "section_name": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Section Name",
+            "type": "string"
+          },
+          "chunks": {
+            "items": {
+              "$ref": "#/$defs/PolicySectionChunk"
+            },
+            "minItems": 1,
+            "title": "Chunks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "source_id",
+          "title",
+          "version",
+          "access_label",
+          "section_name",
+          "chunks"
+        ],
+        "title": "PolicySection",
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "accepted_records": [
+    {
+      "source_id": "KB-001",
+      "filename": "KB-001_Enterprise_Complaint_Management_Policy.docx",
+      "checksum": "4b994272cc738bf01d991c92f651395b724cda76c470fb7074dd83d8e51073e8",
+      "section_count": 14
+    },
+    {
+      "source_id": "KB-002",
+      "filename": "KB-002_Escalation_Approval_and_Decision_Authority_Standard.docx",
+      "checksum": "22b2c9f5375a3b324863d68133697f70a243e6cb68f69139a0ecc19ed1abac2d",
+      "section_count": 11
+    },
+    {
+      "source_id": "KB-003",
+      "filename": "KB-003_Fee_Charge_and_Interest_Complaint_Playbook.docx",
+      "checksum": "23d812c8786dfb08e52ea7eb86c18a3f431af3b41c44f150f89f6f8feb5eb631",
+      "section_count": 11
+    },
+    {
+      "source_id": "KB-004",
+      "filename": "KB-004_Digital_Banking_and_Account_Access_Operations_Guide.docx",
+      "checksum": "53f888cad06830dc379e7ef2617f645f637c8567b8498a3fac8c315f3bc0bdd8",
+      "section_count": 11
+    },
+    {
+      "source_id": "KB-005",
+      "filename": "KB-005_Customer_Service_Communication_and_Accessibility_Standard.docx",
+      "checksum": "bf7128756a5941543fe41233515bd077b718a96c95ac153332e7a46555231971",
+      "section_count": 11
+    },
+    {
+      "source_id": "KB-006",
+      "filename": "KB-006_Mortgage_Servicing_Complaint_Investigation_Playbook.docx",
+      "checksum": "703dbeec803b6e1200ab893e30e73edfca7a2d0394168daad570435f6e63c4cb",
+      "section_count": 11
+    },
+    {
+      "source_id": "KB-007",
+      "filename": "KB-007_Complaint_Investigation_and_Resolution_Analyst_Playbook.docx",
+      "checksum": "76003a97351767730cfc3a62e7b8809f7ee78ec1962b1e0afbd2496de5753439",
+      "section_count": 11
+    },
+    {
+      "source_id": "KB-008",
+      "filename": "KB-008_AI_Governance_Information_Security_and_Audit_Standard.docx",
+      "checksum": "4cb03d9b80368437993c8898d1ccff26b1b5310be72af91f3042ad6aba43394a",
+      "section_count": 12
+    },
+    {
+      "source_id": "KB-009",
+      "filename": "KB-009_Complaint_Operations_Knowledge_Articles_and_FAQ.docx",
+      "checksum": "02142b856359189a558bbde163c2b6327f41101e0df6048e3f454621066e8d74",
+      "section_count": 52
+    },
+    {
+      "source_id": "KB-010",
+      "filename": "KB-010_Historical_Complaint_Casebook.docx",
+      "checksum": "a38f98c1737ef82afc5a7f9c6e307c13afcb8f9ea8c49b76bd7836c6291067a3",
+      "section_count": 23
+    },
+    {
+      "source_id": "BUL-2026-01",
+      "filename": "BUL-2026-01_Approval_Threshold_Clarification.docx",
+      "checksum": "52b4ae7e541bbad9a2bfa18afcfa7fbf58311ec3a768543a1e516bf1e7769c91",
+      "section_count": 4
+    },
+    {
+      "source_id": "BUL-2026-02",
+      "filename": "BUL-2026-02_RAG_Source_and_Citation_Controls.docx",
+      "checksum": "689f2f7fe45c01feb0f05fcb53c997c8fa795c03a690c89a5628fbe9c024a5e1",
+      "section_count": 4
+    },
+    {
+      "source_id": "KB-001-OLD",
+      "filename": "KB-001-OLD_Superseded_Complaint_Handling_Policy.docx",
+      "checksum": "3ae4ddeec58d7f60f3f8b40880302c6e195fc30452e7c75a9c0e66a6b8bf854e",
+      "section_count": 4
+    }
+  ],
+  "rejected_records": [],
+  "warnings": [],
+  "counts": {
+    "accepted": 13,
+    "rejected": 0,
+    "warnings": 0,
+    "sections": 179
+  },
+  "started_at": "2026-11-19T19:01:56.519424+00:00",
+  "finished_at": "2026-11-19T19:01:57.117231+00:00",
+  "duration_seconds": 0.597807
+}

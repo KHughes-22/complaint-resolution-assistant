@@ -1,0 +1,7 @@
+{
+  "provider": "gemini",
+  "model": "gemini-embedding-001",
+  "output_dimensionality": 768,
+  "batch_size": 10,
+  "task_type": "RETRIEVAL_DOCUMENT"
+}
