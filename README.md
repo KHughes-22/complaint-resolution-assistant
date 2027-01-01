@@ -1,4 +1,4 @@
-# FDM Banking RAG
+# Banking RAG
 
 Banking complaint assistant with a React and TypeScript frontend, FastAPI backend, and search/write agents connected through MCP. Proposed agent writes require human approval.
 
